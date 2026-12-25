@@ -1,0 +1,71 @@
+-- database: ./event_website.sqlite
+
+-- Create tables
+CREATE TABLE venue_categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    icon TEXT NOT NULL
+);
+
+CREATE TABLE venue_subcategories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    category_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    slug TEXT NOT NULL UNIQUE,
+    FOREIGN KEY (category_id) REFERENCES venue_categories(id)
+);
+
+CREATE TABLE venues (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    subcategory_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL,
+    address TEXT NOT NULL,
+    price INTEGER NOT NULL,
+    capacity INTEGER NOT NULL,
+    rating REAL DEFAULT 0,
+    image_url TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    email TEXT NOT NULL,
+    website TEXT,
+    amenities TEXT,
+    FOREIGN KEY (subcategory_id) REFERENCES venue_subcategories(id)
+);
+
+-- Insert categories
+INSERT INTO venue_categories (name, icon) VALUES 
+('Wedding', 'bi-heart-fill'),
+('Birthday', 'bi-balloon-fill'),
+('Private Party', 'bi-people-fill');
+
+-- Insert wedding subcategories
+INSERT INTO venue_subcategories (category_id, name, slug) VALUES
+(1, 'Destination Wedding', 'destination-wedding'),
+(1, 'Banquet Halls', 'banquet-halls'),
+(1, 'Kalyana Mantapa', 'kalyana-mantapa'),
+(1, 'Wedding Garden', 'wedding-garden');
+
+-- Insert birthday subcategories
+INSERT INTO venue_subcategories (category_id, name, slug) VALUES
+(2, 'Rooftop', 'rooftop'),
+(2, 'Party Hall', 'party-hall'),
+(2, 'Hotel', 'hotel'),
+(2, 'Resort', 'resort');
+
+-- Insert private party subcategories
+INSERT INTO venue_subcategories (category_id, name, slug) VALUES
+(3, 'Get Together', 'get-together'),
+(3, 'Dinner Party', 'dinner-party'),
+(3, 'Corporate Party', 'corporate-party');
+
+-- Sample venues for Destination Wedding
+INSERT INTO venues (subcategory_id, name, description, address, price, capacity, rating, image_url, phone, email, website, amenities) VALUES
+(1, 'Grand Paradise Resort', 'Luxury beachfront wedding destination with panoramic ocean views', '123 Beach Road, Goa', 500000, 300, 4.8, 'images/dw1.jpg', '+91 9876543210', 'info@grandparadise.com', 'https://grandparadise.com', 'Pool, Beach Access, Catering, Decor'),
+(1, 'Himalayan Wedding Retreat', 'Mountain resort perfect for intimate destination weddings', 'Mountain Valley, Himachal Pradesh', 750000, 150, 4.9, 'images/dw2.jpg', '+91 8765432109', 'events@himalayanretreat.com', 'https://himalayanweddings.com', 'Mountain View, Spa, Adventure Activities');
+
+-- Sample venues for Banquet Halls
+INSERT INTO venues (subcategory_id, name, description, address, price, capacity, rating, image_url, phone, email, website, amenities) VALUES
+(2, 'Royal Grand Ballroom', 'Elegant banquet hall with crystal chandeliers and marble floors', '45 MG Road, Bangalore', 250000, 500, 4.7, 'images/bh1.jpg', '+91 7654321098', 'events@royalgrand.com', 'https://royalgrand.com', 'Stage, Dance Floor, LED Lighting'),
+(2, 'The Grand Palace', 'Historic palace converted into luxurious banquet venue', 'Heritage Road, Jaipur', 900000, 1000, 4.9, 'images/bh2.jpg', '+91 6543210987', 'bookings@grandpalace.com', 'https://grandpalacejaipur.com', 'Gardens, Royal Decor, Traditional Catering');
+
+-- Continue with similar inserts for other subcategories...

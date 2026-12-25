@@ -1,0 +1,13 @@
+-- database: ./event_website.sqlite
+CREATE TABLE IF NOT EXISTS venue_packages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    type TEXT,  -- e.g., 'banquet_hall', 'restaurant'
+    image TEXT,
+    price_per_plate REAL,
+    amenities TEXT,
+    parking TEXT,
+    capacity INTEGER,
+    address TEXT
+);
+

@@ -1,0 +1,40 @@
+-- database: ./event_website.sqlite
+
+-- Create the category table
+CREATE TABLE category (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL
+);
+
+-- Insert sample data
+INSERT INTO category (name) VALUES
+('Wedding'),
+('Birthday'),
+('Private Party');
+
+-- Create the venue table
+CREATE TABLE venue (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    address TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    price REAL,
+    website TEXT,
+    category_id INTEGER,
+    FOREIGN KEY (category_id) REFERENCES category (id)
+);
+
+-- Insert sample data
+INSERT INTO venue (name, address, phone, price, website, category_id) VALUES
+('Destination Wedding', '123 Main St, Anytown, USA', '555-555-5555', 100.00, 'https://destinationwedding.com', 1),
+('Banquet Hall', '456 Elm St, Anytown, USA', '555-123-4567', 200.00, 'https://banquet.com', 1),
+('Kalyana Mantapa', '789 Oak St, Anytown, USA', '555-901-2345', 300.00, 'https://kalyanamantapa.com', 1),
+('Wedding Garden', '901 Maple St, Anytown, USA', '555-111-2222', 400.00, 'https://weddinggarden.com', 1),
+('Roof Top', '1234 Stadium Dr, Anytown, USA', '555-555-1234', 500.00, 'https://rooftop.com', 2),
+('Party Hall', '5678 Museum Blvd, Anytown, USA', '555-222-3333', 600.00, 'https://partyhall.com', 2),
+('Hotel', '9012 Convention Dr, Anytown, USA', '555-333-4444', 700.00, 'https://hotel.com', 2),
+('Resort', '3456 Adventure Dr, Anytown, USA', '555-444-5555', 800.00, 'https://resort.com', 2),
+('Get Together', '9012 Get Together Dr, Anytown, USA', '555-555-1234', 900.00, 'https://gettogether.com', 3),
+('Dinner Party', '3456 Dinner Party Dr, Anytown, USA', '555-123-4567', 1000.00, 'https://dinnerparty.com', 3),
+('Corporate Party', '7890 Corporate Party Dr, Anytown, USA', '555-901-2345', 1100.00, 'https://corporateparty.com', 3);
+

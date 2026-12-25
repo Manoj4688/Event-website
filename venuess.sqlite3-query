@@ -1,0 +1,30 @@
+-- database: ./event_website.sqlite
+
+-- Create the venue table
+CREATE TABLE venue (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    description TEXT,
+    type TEXT NOT NULL,
+    address TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    price REAL,
+    website TEXT
+);
+
+-- Insert sample data
+INSERT INTO venue (name, description, type, address, phone, price, website)
+VALUES
+('Wedding Halls', 'Luxurious wedding halls for your special day.', 'wedding_halls', '123 Main St, Anytown, USA', '555-555-5555', 500.00, 'https://weddinghalls.com'),
+('Destination Wedding', 'Beautiful destination wedding venues for a romantic getaway.', 'wedding_garden', '456 Elm St, Anytown, USA', '555-123-4567', 0.00, 'https://destinationwedding.com'),
+('Banquet Halls', 'Spacious banquet halls for large events and parties.', 'banquet', '789 Oak St, Anytown, USA', '555-901-2345', 20.00, 'https://banquet.com'),
+('Kalyana Mantapa', 'Traditional kalyana mantapa for a cultural wedding.', 'kalyana_mantapa', '901 Maple St, Anytown, USA', '555-111-2222', 15.00, 'https://kalyanamantapa.com'),
+('Party Hall', 'Fun and lively party halls for birthday celebrations.', 'party_hall', '1234 Stadium Dr, Anytown, USA', '555-555-1234', 10.00, 'https://partyhall.com'),
+('Restaurants', 'Variety of restaurants for a delicious meal.', 'restaurant', '5678 Museum Blvd, Anytown, USA', '555-222-3333', 0.00, 'https://restaurant.com'),
+('Rooftop', 'Beautiful rooftop venues for a unique party experience.', 'roof_top', '9012 Convention Dr, Anytown, USA', '555-333-4444', 25.00, 'https://rooftop.com'),
+('Resorts', 'Luxurious resorts for a relaxing getaway.', 'resort', '3456 Adventure Dr, Anytown, USA', '555-444-5555', 30.00, 'https://resort.com'),
+('Hotels', 'Comfortable hotels for a night stay.', 'hotel', '4567 Hotel Dr, Anytown, USA', '555-555-1234', 20.00, 'https://hotel.com'),
+('Get Together', 'Cozy venues for a small get-together.', 'get_together', '9012 Get Together Dr, Anytown, USA', '555-555-1234', 10.00, 'https://gettogether.com'),
+('Dinner Party', 'Romantic dinner party venues for a special occasion.', 'dinner_party', '3456 Dinner Party Dr, Anytown, USA', '555-123-4567', 25.00, 'https://dinnerparty.com'),
+('Corporate Party', 'Professional corporate party venues for business events.', 'corporate_party', '7890 Corporate Party Dr, Anytown, USA', '555-901-2345', 30.00, 'https://corporateparty.com');
+

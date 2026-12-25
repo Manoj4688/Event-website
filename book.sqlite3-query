@@ -1,0 +1,18 @@
+-- database: ./event_website.sqlite
+
+CREATE TABLE bookings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    venue_id INTEGER NOT NULL,
+    user_name TEXT NOT NULL,
+    user_email TEXT NOT NULL,
+    user_phone TEXT NOT NULL,
+    event_date TEXT NOT NULL,
+    guest_count INTEGER NOT NULL,
+    package_type TEXT NOT NULL,
+    total_price REAL NOT NULL,
+    payment_method TEXT NOT NULL,
+    booking_ref TEXT NOT NULL UNIQUE,
+    status TEXT DEFAULT 'confirmed',
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (venue_id) REFERENCES venues(id)
+);

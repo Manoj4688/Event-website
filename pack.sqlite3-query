@@ -1,0 +1,33 @@
+-- database: ./event_website.sqlite
+
+-- Create the packages table
+CREATE TABLE packages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    type TEXT NOT NULL,
+    price REAL NOT NULL,
+    image TEXT NOT NULL,
+    address TEXT NOT NULL,
+    capacity INTEGER NOT NULL,
+    amenities TEXT NOT NULL,
+    parking TEXT NOT NULL,
+    description TEXT
+);
+
+-- Insert Wedding Venues
+INSERT INTO packages (name, type, price, image, address, capacity, amenities, parking, description) VALUES
+('Royal Garden Wedding', 'wedding garden', 1200, 'img/wedding_garden1.jpg', '123 Green Valley Road, Bangalore', 500, 'Outdoor garden, Mandap setup, Bridal suite, Catering kitchen', 'Valet parking for 100 cars', 'Beautiful outdoor garden venue perfect for destination weddings with lush greenery and scenic views'),
+('Grand Palace Banquet', 'banquet', 1500, 'img/banquet1.jpg', '45 MG Road, Bangalore', 300, 'AC hall, Stage, DJ setup, Catering services', 'Underground parking for 50 cars', 'Elegant banquet hall in the city center with royal decor options'),
+('Heritage Kalyana Mantapa', 'kalyana mantapa', 1000, 'img/mantapa1.jpg', '78 Cultural Street, Bangalore', 400, 'Traditional decor, Pooja room, Catering services', 'Street parking available', 'Authentic South Indian wedding venue with traditional architecture'),
+('Lakeside Wedding Resort', 'wedding garden', 1800, 'img/wedding_garden2.jpg', '56 Waterfront Drive, Bangalore', 600, 'Lake view, Poolside events, Luxury suites, Multiple event spaces', 'Private parking for 200 cars', 'Premium resort with stunning lake views for dream weddings'),
+
+-- Insert Birthday Venues
+('Party Central Hall', 'party hall', 800, 'img/party_hall1.jpg', '22 Fun Street, Bangalore', 150, 'Dance floor, Sound system, LED lighting, Bar counter', 'Parking for 30 cars', 'Trendy party hall with modern amenities for memorable birthdays'),
+('Skyline Rooftop', 'roof top', 1200, 'img/rooftop1.jpg', '90 Highrise Avenue, Bangalore', 100, 'City views, Open air, Lounge seating, BBQ setup', 'Valet parking available', 'Chic rooftop venue with panoramic city views'),
+('Gourmet Restaurant', 'restaurant', 900, 'img/restaurant1.jpg', '34 Foodie Lane, Bangalore', 80, 'Private dining area, Custom menu, Wine selection', 'Limited street parking', 'Upscale restaurant perfect for intimate birthday dinners'),
+('Palm Resort', 'resort', 1500, 'img/resort1.jpg', '12 Resort Road, Bangalore', 200, 'Pool access, Lawn area, Games room, Spa services', 'Ample parking space', 'Luxury resort for weekend-long birthday celebrations'),
+
+-- Insert Private Party Venues
+('Executive Boardroom', 'corporate party', 1000, 'img/corporate1.jpg', '67 Business Tower, Bangalore', 50, 'Projector, Whiteboards, Catering services, High-speed WiFi', 'Dedicated parking', 'Professional space for corporate events and meetings'),
+('The Garden Lounge', 'get together', 750, 'img/garden1.jpg', '23 Park Avenue, Bangalore', 120, 'Outdoor seating, Casual decor, Music system, Food counters', 'Street parking available', 'Relaxed outdoor venue for casual get-togethers'),
+('Vintage Wine Cellar', 'dinner party', 2000, 'img/wine1.jpg', '5 Heritage Lane, Bangalore', 30, 'Private tasting room, Sommelier service, Gourmet kitchen', 'Valet parking', 'Exclusive wine cellar for sophisticated dinner parties');

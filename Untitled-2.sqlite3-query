@@ -1,0 +1,15 @@
+-- database: ./event_website.sqlite
+
+CREATE TABLE contact_inquiries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    partner_name TEXT,
+    query_type TEXT,
+    guest_amount INTEGER,
+    details TEXT,
+    about_you TEXT,
+    how_heard TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
