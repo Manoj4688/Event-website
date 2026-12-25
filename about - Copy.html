@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us Page with Animations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .section-text {
+      flex: 1 1 45%;
+    }
+
+    .section-text h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #14233c;
+    }
+
+    .section-text p {
+      font-size: 16px;
+      color: #4a4a4a;
+      line-height: 1.6;
+    }
+
+    .section-img {
+      flex: 1 1 45%;
+      opacity: 0;
+      transform: translateX(100px);
+      animation: slideInRight 1s forwards;
+    }
+
+    .section-img img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .from-left {
+      transform: translateX(-100px);
+      animation: slideInLeft 1s forwards;
+    }
+
+    @keyframes slideInLeft {
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInRight {
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section-flex {
+        flex-direction: column;
+      }
+
+      .section-text,
+      .section-img {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- About Us Section -->
+  <div class="section">
+    <div class="section-flex">
+      <div class="section-text">
+        <h2>Know Us</h2>
+        <p>"We are a team of passionate and dedicated event planners with a keen eye for detail and a love for bringing visions to life."
+"With years of experience in crafting unforgettable events, we pride ourselves on our expertise and commitment to exceeding your expectations."</p>
+      </div>
+      <div class="section-img from-left">
+        <img src="about.jpg" alt="Team Photo">
+      </div>
+    </div>
+  </div>
+
+  <!-- Mission Section -->
+  <div class="section" style="background-color: #f9f9f9;">
+    <div class="section-flex">
+      <div class="section-img">
+        <img src="event.jpg" alt="Grow Better Office">
+      </div>
+      <div class="section-text">
+        <h2>Our Mission: Make Your Special Ocassion Memorable and Wonderful</h2>
+        <p>"We are a team of passionate and dedicated event planners with a keen eye for detail and a love for bringing visions to life."
+"With years of experience in crafting unforgettable events, we pride ourselves on our expertise and commitment to exceeding your expectations."</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

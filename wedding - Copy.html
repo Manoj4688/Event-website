@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Event Services</title>
+  <style>
+   body {
+   margin: 0;
+   font-family: 'Segoe UI', sans-serif;
+   background-color: #fff4e6; /* Soft pastel peach */
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   padding: 40px 20px;
+   }
+
+   h1 {
+   text-align: center;
+   color: #6b3e26;
+   margin-bottom: 40px;
+   }
+
+   .card-container {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+   gap: 30px;
+   max-width: 1200px;
+   width: 100%;
+   }
+
+   .card {
+   background-color: white;
+   border-radius: 20px;
+   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+   overflow: hidden;
+   transition: transform 0.3s ease;
+   text-align: center;
+   cursor: pointer; /* Add pointer cursor for clickability */
+   }
+
+   .card:hover {
+   transform: translateY(-10px) scale(1.03);
+   }
+
+   .card img {
+   width: 100%;
+   height: 180px;
+   object-fit: cover;
+   }
+
+   .card-title {
+   font-size: 1.2rem;
+   color: #6b3e26;
+   padding: 15px;
+   }
+
+   @keyframes float {
+   0%,
+   100% {
+   transform: translateY(0);
+   }
+   50% {
+   transform: translateY(-5px);
+   }
+   }
+
+   .card {
+   animation: float 3s ease-in-out infinite;
+   }
+
+   /* Popup Styles */
+   .popup {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background-color: rgba(0, 0, 0, 0.8);
+   display: none;
+   justify-content: center;
+   align-items: center;
+   z-index: 1000;
+   overflow: auto; /* Enable scrolling if content is too large */
+   }
+
+   .popup-content {
+   background-color: white;
+   padding: 20px;
+   border-radius: 10px;
+   max-width: 90%;
+   max-height: 90%;
+   overflow: auto; /* Enable scrolling if content is too large */
+   position: relative;
+   }
+
+   .popup-content img {
+   max-width: 100%;
+   height: auto;
+   display: block;
+   margin: 10px auto; /* Add margin for spacing */
+   opacity: 0; /* Initially hidden */
+   transition: opacity 0.5s ease-in-out; /* Fade-in effect */
+   }
+
+   .popup-content h2 {
+   text-align: center;
+   margin-bottom: 20px;
+   color: #6b3e26;
+   }
+
+   .close-btn {
+   position: absolute;
+   top: 10px;
+   right: 10px;
+   font-size: 1.5em;
+   cursor: pointer;
+   color: #6b3e26;
+   }
+  </style>
+ </head>
+ <body>
+  <h1>Wedding Event Services</h1>
+
+  <div class="card-container">
+   <div class="card" onclick="showPopup('pre-wedding')">
+    <img src="pre.jpg" alt="Pre-Wedding" />
+    <div class="card-title">Pre-Wedding</div>
+   </div>
+   <div class="card" onclick="showPopup('wedding')">
+    <img src="wed.jpg" alt="Wedding" />
+    <div class="card-title">Wedding</div>
+   </div>
+   <div class="card" onclick="showPopup('destination-wedding')">
+    <img src="dest.jpg"
+    alt="Destination Wedding" />
+    <div class="card-title">Destination Wedding</div>
+   </div>
+  </div>
+
+  <div id="imagePopup" class="popup">
+   <div class="popup-content">
+    <span class="close-btn" onclick="closePopup()">&times;</span>
+    <h2 id="popupHeading"></h2>
+    <div id="popupImagesContainer"></div>
+   </div>
+  </div>
+
+  <script>
+   const preWeddingImages = [
+    "pre1.jpg",
+    "pre2.jpg",
+    "pre3.jpg",
+   ];
+   const weddingImages = [
+    "wedding1.jpg",
+    "haldi.jpg",
+    "mehendi.jpg",   
+    "sangeeth.jpg",
+    "reception.jpg",
+    "muhurtham.jpg",
+    "wedcater.jpg",
+   ];
+   const destinationWeddingImages = [
+    "dest1.jpg",
+    "dest2.jpg",
+    "dest3.jpg",
+    "destcater.jpg",
+   ];
+
+   function showPopup(category) {
+    const popup = document.getElementById('imagePopup');
+    const popupImagesContainer = document.getElementById('popupImagesContainer');
+    const popupHeading = document.getElementById('popupHeading');
+
+    popup.style.display = 'flex';
+    popupImagesContainer.innerHTML = ''; // Clear previous images
+
+    let images = [];
+    switch (category) {
+    case 'pre-wedding':
+     images = preWeddingImages;
+     popupHeading.textContent = 'Pre-Wedding';
+     break;
+    case 'wedding':
+     images = weddingImages;
+     popupHeading.textContent = 'Wedding';
+     break;
+    case 'destination-wedding':
+     images = destinationWeddingImages;
+     popupHeading.textContent = 'Destination Wedding';
+     break;
+    }
+
+    images.forEach(src => {
+     const img = document.createElement('img');
+     img.src = src;
+     popupImagesContainer.appendChild(img);
+     // Trigger reflow to apply initial opacity
+     void img.offsetWidth;
+     img.style.opacity = 1; // Fade in
+    });
+   }
+
+   function closePopup() {
+    const popup = document.getElementById('imagePopup');
+    const popupImagesContainer = document.getElementById('popupImagesContainer');
+     // Fade out images before hiding popup
+     Array.from(popupImagesContainer.children).forEach(img => {
+         img.style.opacity = 0;
+     });
+     // Delay hiding popup to allow fade out effect
+     setTimeout(() => {
+         popup.style.display = 'none';
+     }, 500); // Match transition duration
+   }
+  </script>
+ </body>
+ </html>

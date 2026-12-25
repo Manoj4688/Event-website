@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Services</title>
+  <style>
+  :root {
+            --primary: #8B7355;
+            --secondary: #D2B48C;
+            --accent: #DEB887;
+            --background: #FAEBD7;
+            --text: #5C4033;
+            --card-bg: #FFF8DC;
+            --hover: #A0522D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            color: #FFF8DC;
+            font-size: 2em;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #FFF8DC;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #FFF8DC;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff4e6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    
+
+    h1 {
+      text-align: center;
+      color: #6b3e26;
+      margin: 60px 0 30px;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      width: 100%;
+      margin-bottom: 60px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      color: #6b3e26;
+      padding: 15px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      overflow: auto;
+    }
+
+    .popup-content {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 90%;
+      max-height: 90%;
+      overflow: auto;
+      position: relative;
+    }
+
+    .popup-content img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .popup-content h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #6b3e26;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 1.5em;
+      cursor: pointer;
+      color: #6b3e26;
+    }
+
+    .caption {
+      text-align: center;
+      font-size: 0.95em;
+      color: #333;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+ <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="navbar-brand">TWILIGHT EVENTS</a>
+            <div class="nav-links">
+                <a href="index.php">Home</a>
+                <a href="service.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+
+  
+
+  <h1>Private Parties</h1>
+  <div class="card-container">
+    <div class="card" onclick="showPopup('corporate')">
+      <img src="cor.jpg" alt="Corporate Events" />
+      <div class="card-title">Corporate Events</div>
+    </div>
+    <div class="card" onclick="showPopup('dinner')">
+      <img src="dinner.jpg" alt="Dinner Party" />
+      <div class="card-title">Dinner Party</div>
+    </div>
+    <div class="card" onclick="showPopup('gathering')">
+      <img src="family.jpg" alt="Get Together" />
+      <div class="card-title">Get Together</div>
+    </div>
+  </div>
+
+  <div id="imagePopup" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup()">&times;</span>
+      <h2 id="popupHeading"></h2>
+      <div id="popupImagesContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const imageGroups = {
+      "corporate": [
+        { src: "corporateppt.jpg", caption: "Conference Setup" },
+        { src: "corporate2.jpg", caption: "Award Ceremony" },
+        { src: "corporate3.jpg", caption: "Networking Lounge" }
+      ],
+      "dinner": [
+        { src: "ele.jpg", caption: "Elegant Dining" },
+        { src: "music.jpg", caption: "Live Music" },
+        { src: "buff.jpg", caption: "Buffet Table" }
+      ],
+      "gathering": [
+        { src: "garden.jpg", caption: "Garden Party" },
+        { src: "game.jpg", caption: "Games Night" },
+        { src: "fam.jpg", caption: "Family Moments" }
+      ]
+    };
+
+    function showPopup(category) {
+      const popup = document.getElementById('imagePopup');
+      const popupImagesContainer = document.getElementById('popupImagesContainer');
+      const popupHeading = document.getElementById('popupHeading');
+
+      popup.style.display = 'flex';
+      popupImagesContainer.innerHTML = '';
+      popupHeading.textContent = category.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+
+      imageGroups[category].forEach(item => {
+        const img = document.createElement('img');
+        const caption = document.createElement('div');
+        img.src = item.src;
+        caption.className = 'caption';
+        caption.textContent = item.caption;
+        popupImagesContainer.appendChild(img);
+        popupImagesContainer.appendChild(caption);
+        void img.offsetWidth;
+        img.style.opacity = 1;
+      });
+    }
+
+    function closePopup() {
+      const popup = document.getElementById('imagePopup');
+      const popupImagesContainer = document.getElementById('popupImagesContainer');
+      Array.from(popupImagesContainer.children).forEach(el => {
+        if (el.tagName === 'IMG') el.style.opacity = 0;
+      });
+      setTimeout(() => {
+        popup.style.display = 'none';
+      }, 500);
+    }
+  </script>
+</body>
+</html>

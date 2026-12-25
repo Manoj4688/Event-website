@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+          .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+.navbar li {
+  display: flex;
+  align-items: center;
+}
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  padding: 0 5px;
+  transition: color 0.2s;
+}
+.navbar a:hover {
+  color: #e91e63;
+}
+.separator {
+  width: 1px;
+  height: 18px;
+  background-color: #999;
+  margin: 0 10px;
+}
+.logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: #333;
+}
+.navbar img.logo-img {
+  height: 40px;
+  margin: 0 10px;
+  width: auto;
+  border-radius: 5px;
+  object-fit: contain;
+}
+.consult-btn {
+  background: #e91e63;
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 1rem;
+  margin-left: 20px;
+}
+.consult-btn:hover {
+  background: #c2185b;
+}
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+  .navbar ul {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .consult-btn {
+    margin: 10px auto 0 auto;
+    display: block;
+  }
+}
+        .bg-custom-light-pink {
+            background-color: #f7e8e8;
+        }
+        .text-custom-dark-pink {
+            color: rgb(141, 7, 81);
+        }
+        .bg-custom-white {
+            background-color: #ffffff;
+            background-size: cover;
+        }
+        .font-aesthetic {
+            font-family: 'Dancing Script', cursive;
+        }
+    </style>
+</head>
+<body class="bg-custom-light-pink text-gray-800">
+<div class="navbar">
+  <div class="logo">Twilight Events</div>
+  <ul>
+    <li><a href="index.php">Home</a></li>
+    <div class="separator"></div>
+    <li><a href="about.php">About</a></li>
+    <div class="separator"></div>
+    <li><a href="service.html">Services</a></li>
+    <img src="flower.jpg" alt="Logo" class="logo-img" style="height:100px; width:50px;"/>
+    <div class="separator"></div>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <div class="separator"></div>
+    <li><a href="venue.php">Venue</a></li>
+    <div class="separator"></div>
+    <li><a href="package.php">Package</a></li>
+  </ul>
+  <button class="consult-btn" onclick="window.location.href='contact.html'">BOOK A CONSULT</button>
+</div>
+<!-- Navbar Section End -->
+    <div class="container mx-auto px-4 py-10">
+        <h1 class="text-4xl font-semibold text-center text-custom-dark-pink mb-8 font-aesthetic">We'd Love To Meet You</h1>
+        <p class="text-center text-gray-600 mb-6">Please fill out the form below to get in touch with us. We will get back to you as soon as possible.</p>
+
+        <div class="bg-custom-white rounded-lg shadow-md p-8 flex flex-col md:flex-row items-center gap-8">
+            <div class="md:w-1/2">
+                <div class="rounded-lg overflow-hidden shadow-md">
+                    <img src="rose.jpg" alt="Contact Us" class="w-full h-auto">
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-2xl font-semibold text-center text-custom-dark-pink mb-6">Contact Us</h2>
+                <form id="contactForm" class="space-y-4" action="submit.php" method="POST">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="firstName" class="block text-gray-700 text-sm font-bold mb-2">First Name <span class="text-red-500">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white">
+                        </div>
+                        <div>
+                            <label for="lastName" class="block text-gray-700 text-sm font-bold mb-2">Last Name <span class="text-red-500">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email <span class="text-red-500">*</span></label>
+                            <input type="email" id="email" name="email" required class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white">
+                        </div>
+                        <div>
+                            <label for="partnerName" class="block text-gray-700 text-sm font-bold mb-2">Partner Full Name</label>
+                            <input type="text" id="partnerName" name="partnerName" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white">
+                        </div>
+                        <div>
+                            <label for="queryType" class="block text-gray-700 text-sm font-bold mb-2">Type of Query</label>
+                            <select id="queryType" name="queryType" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white">
+                                <option value="" disabled selected>Select a query type</option>
+                                <option value="venue_booking">Venue Booking</option>
+                                <option value="catering">Catering</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="guestAmount" class="block text-gray-700 text-sm font-bold mb-2">Anticipated Guest Amount</label>
+                            <input type="number" id="guestAmount" name="guestAmount" min="0" placeholder="Enter a number" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="details" class="block text-gray-700 text-sm font-bold mb-2">What did you have in mind? <span class="text-gray-600 font-normal text-xs italic">(Please share some details about what you are looking for)</span></label>
+                        <textarea id="details" name="details" rows="6" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white"></textarea>
+                    </div>
+                    <div>
+                        <label for="aboutYou" class="block text-gray-700 text-sm font-bold mb-2">Tell us a little about you <span class="text-gray-600 font-normal text-xs italic">(How you met, the proposal, your favorite thing in the world, anything!)</span></label>
+                        <textarea id="aboutYou" name="aboutYou" rows="6" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white"></textarea>
+                    </div>
+                    <div>
+                        <label for="howHeard" class="block text-gray-700 text-sm font-bold mb-2">How did you hear about us?</label>
+                        <select id="howHeard" name="howHeard" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white">
+                            <option value="" disabled selected>Select an option</option>
+                            <option value="social_media">Social Media</option>
+                            <option value="referral">Referral</option>
+                            <option value="website">Website</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="bg-custom-dark-pink hover:bg-pink-600 text-white font-bold py-3 px-6 rounded focus:outline-none focus:shadow-outline w-full text-lg">
+                        Send Your Inquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div style="background-color:rgb(251, 253, 255); padding: 20px 0; text-align: center;">
+  <p style="font-family: 'Times New Roman', Times, serif; font-size: 14px; color:rgb(15, 19, 20); margin: 5px 0;">
+    500 Terry Francine Street<br>
+    San Francisco, CA 94158<br>
+    <a href="mailto:info@festiveandflair.net" style="color:rgb(7, 10, 11); text-decoration: none;">info@festiveandflair.net</a>
+  </p>
+  <p style="font-family: 'Times New Roman', Times, serif; font-size: 14px; color:rgb(16, 18, 19); margin: 5px 0;">
+    Tel: 123-456-7890<br>
+    Fax: 123-456-7890
+  </p>
+  <p style="font-size: 20px; margin-top: 10px;">
+    <a href="#" style="color:rgb(11, 14, 15); text-decoration: none; margin-right: 10px;">f</a>
+    <a href="#" style="color:rgb(6, 11, 12); text-decoration: none; margin-right: 10px;">y</a>
+    <a href="#" style="color:rgb(16, 17, 18); text-decoration: none;">O</a>
+  </p>
+  <hr style="border: 1px solidrgb(242, 245, 249); margin: 20px auto; width: 80%;">
+  <p style="font-family: 'Times New Roman', Times, serif; font-size: 12px; color:rgb(8, 10, 10); margin-top: 10px;">
+    © 2025 by Festive Flair. Powered and secured by <a href="https://www.wix.com/" target="_blank" style="color: #ECF0F1; text-decoration: underline;">Wix</a>
+  </p>
+</div>
+
+</body>
+</html>
+

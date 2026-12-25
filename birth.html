@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celebration Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B7355;
+            --secondary: #D2B48C;
+            --accent: #DEB887;
+            --background: #FAEBD7;
+            --text: #5C4033;
+            --card-bg: #FFF8DC;
+            --hover: #A0522D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            color: #FFF8DC;
+            font-size: 2em;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #FFF8DC;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #FFF8DC;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 7rem auto 2rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--secondary);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(139, 115, 85, 0.2);
+        }
+
+        .category-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .category-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2em;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .category-icon {
+            font-size: 3em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(92, 64, 51, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .popup-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5em;
+            color: var(--primary);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+            color: var(--hover);
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .image-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .image-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .image-item h3 {
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .container {
+                margin-top: 9rem;
+                grid-template-columns: 1fr;
+            }
+
+            .popup-content {
+                padding: 1rem;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="navbar-brand">TWILIGHT EVENTS</a>
+            <div class="nav-links">
+                <a href="index.php">Home</a>
+                <a href="service.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="category-card" onclick="openPopup('themes')">
+            <div class="category-icon">🎨</div>
+            <h2>Themes</h2>
+        </div>
+
+        <div class="category-card" onclick="openPopup('entertainment')">
+            <div class="category-icon">🎭</div>
+            <h2>Entertainment</h2>
+        </div>
+
+        <div class="category-card" onclick="openPopup('cakes')">
+            <div class="category-icon">🎂</div>
+            <h2>Cakes</h2>
+        </div>
+    </div>
+
+    <div id="popup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closePopup()">×</span>
+            <div id="popupContent" class="image-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const categoryContent = {
+            themes: [
+                { title: "Princess Paradise", image: "princess.jpg" },
+                { title: "Superhero Adventure", image: "super.jpg" },
+                { title: "Enchanted Garden", image: "https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg" },
+                { title: "Space Explorer", image: "https://images.pexels.com/photos/2694037/pexels-photo-2694037.jpeg" }
+            ],
+            entertainment: [
+                { title: "Magic Shows", image: "https://images.pexels.com/photos/2691480/pexels-photo-2691480.jpeg" },
+                { title: "Face Painting", image: "face.jpg" },
+                { title: "Dance Party", image: "https://images.pexels.com/photos/2240771/pexels-photo-2240771.jpeg" },
+                { title: "Game Zone", image: "https://images.pexels.com/photos/1634213/pexels-photo-1634213.jpeg" }
+            ],
+            cakes: [
+                { title: "Custom Designs", image: "https://images.pexels.com/photos/1721934/pexels-photo-1721934.jpeg" },
+                { title: "Theme Cakes", image: "https://images.pexels.com/photos/1702373/pexels-photo-1702373.jpeg" },
+                { title: "Cupcake Towers", image: "https://images.pexels.com/photos/1028714/pexels-photo-1028714.jpeg" },
+            
+            ]
+        };
+
+        function openPopup(category) {
+            const popup = document.getElementById('popup');
+            const content = document.getElementById('popupContent');
+            content.innerHTML = '';
+
+            categoryContent[category].forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'image-item';
+                div.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}">
+                    <h3>${item.title}</h3>
+                `;
+                content.appendChild(div);
+            });
+
+            popup.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+            const popup = document.getElementById('popup');
+            popup.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const popup = document.getElementById('popup');
+            if (event.target == popup) {
+                closePopup();
+            }
+        }
+    </script>
+</body>
+</html>
